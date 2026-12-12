@@ -1,0 +1,22 @@
+{
+  "@@locale": "ru",
+  "appTitle": "Лауреаты Нобелевской премии",
+  "searchHint": "Поиск по имени",
+  "nothingFound": "Ничего не найдено",
+  "tryAnotherQuery": "Попробуйте другой запрос",
+  "category": "Категория",
+  "year": "Год",
+  "country": "Страна",
+  "motivation": "Мотивация",
+  "relatedLaureates": "Другие лауреаты в этой категории",
+  "toggleTheme": "Переключить тему",
+  "toggleLanguage": "Сменить язык",
+  "errorLoading": "Ошибка загрузки данных",
+  "retry": "Повторить",
+  "categoryPhysics": "Физика",
+  "categoryChemistry": "Химия",
+  "categoryMedicine": "Медицина",
+  "categoryLiterature": "Литература",
+  "categoryPeace": "Мир",
+  "categoryEconomics": "Экономика"
+}
