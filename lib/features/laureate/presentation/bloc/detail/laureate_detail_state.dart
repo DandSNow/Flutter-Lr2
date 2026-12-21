@@ -16,8 +16,5 @@ class LaureateDetailLoaded extends LaureateDetailState {
   final LaureateModel laureate;
   final List<LaureateModel> related;
 
-  const LaureateDetailLoaded({
-    required this.laureate,
-    required this.related,
-  });
+  const LaureateDetailLoaded({required this.laureate, required this.related});
 }

@@ -16,10 +16,7 @@ class LaureateListLoaded extends LaureateListState {
   final List<LaureateModel> laureates;
   final String query;
 
-  const LaureateListLoaded({
-    required this.laureates,
-    required this.query,
-  });
+  const LaureateListLoaded({required this.laureates, required this.query});
 }
 
 class LaureateListNotFound extends LaureateListState {

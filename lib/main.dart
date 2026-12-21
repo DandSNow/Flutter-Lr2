@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
+
 import 'app.dart';
 import 'features/laureate/data/laureate_repository.dart';
 import 'features/laureate/domain/i_laureate_repository.dart';
@@ -14,7 +15,9 @@ void main() {
   runApp(
     MultiRepositoryProvider(
       providers: [
-        RepositoryProvider<ILaureateRepository>(create: (_) => LaureateRepository()),
+        RepositoryProvider<ILaureateRepository>(
+          create: (_) => LaureateRepository(),
+        ),
       ],
       child: MultiBlocProvider(
         providers: [

@@ -1,18 +1,20 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+
 import 'app_settings_state.dart';
 
 class AppSettingsCubit extends Cubit<AppSettingsState> {
   AppSettingsCubit()
-      : super(const AppSettingsState(
-    themeMode: ThemeMode.system,
-    locale: Locale('ru'),
-  ));
+      : super(
+          const AppSettingsState(
+            themeMode: ThemeMode.light,
+            locale: Locale('ru'),
+          ),
+        );
 
   void toggleTheme() {
-    final next = state.themeMode == ThemeMode.dark
-        ? ThemeMode.light
-        : ThemeMode.dark;
+    final next =
+        state.themeMode == ThemeMode.dark ? ThemeMode.light : ThemeMode.dark;
     emit(state.copyWith(themeMode: next));
   }
 

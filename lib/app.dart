@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:nobel_laureates/l10n/generated/app_localizations.dart';
+
 import 'common/navigation/app_router.dart';
 import 'common/theme/app_theme.dart';
 import 'features/settings/presentation/app_settings_cubit.dart';

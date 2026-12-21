@@ -4,6 +4,7 @@ import 'package:nobel_laureates/l10n/generated/app_localizations.dart';
 import 'package:nobel_laureates/features/settings/presentation/app_settings_cubit.dart';
 import 'package:nobel_laureates/features/laureate/presentation/bloc/list/laureate_list_cubit.dart';
 import 'package:nobel_laureates/features/laureate/presentation/bloc/list/laureate_list_state.dart';
+
 import 'widgets/laureate_card.dart';
 
 class LaureateListScreen extends StatefulWidget {
@@ -74,34 +75,38 @@ class _LaureateListScreenState extends State<LaureateListScreen> {
             child: BlocBuilder<LaureateListCubit, LaureateListState>(
               builder: (context, state) {
                 return switch (state) {
-                  LaureateListLoading() => const Center(child: CircularProgressIndicator()),
+                  LaureateListLoading() => const Center(
+                      child: CircularProgressIndicator(),
+                    ),
                   LaureateListError() => Center(
-                    child: Column(
-                      mainAxisSize: MainAxisSize.min,
-                      children: [
-                        Text(l.errorLoading),
-                        const SizedBox(height: 12),
-                        ElevatedButton(
-                          onPressed: () => context.read<LaureateListCubit>().load(),
-                          child: Text(l.retry),
-                        ),
-                      ],
+                      child: Column(
+                        mainAxisSize: MainAxisSize.min,
+                        children: [
+                          Text(l.errorLoading),
+                          const SizedBox(height: 12),
+                          ElevatedButton(
+                            onPressed: () =>
+                                context.read<LaureateListCubit>().load(),
+                            child: Text(l.retry),
+                          ),
+                        ],
+                      ),
                     ),
-                  ),
                   LaureateListNotFound() => Center(
-                    child: Column(
-                      mainAxisSize: MainAxisSize.min,
-                      children: [
-                        Text(l.nothingFound),
-                        const SizedBox(height: 8),
-                        Text(l.tryAnotherQuery),
-                      ],
+                      child: Column(
+                        mainAxisSize: MainAxisSize.min,
+                        children: [
+                          Text(l.nothingFound),
+                          const SizedBox(height: 8),
+                          Text(l.tryAnotherQuery),
+                        ],
+                      ),
                     ),
-                  ),
                   LaureateListLoaded(:final laureates) => ListView.builder(
-                    itemCount: laureates.length,
-                    itemBuilder: (_, i) => LaureateCard(laureate: laureates[i]),
-                  ),
+                      itemCount: laureates.length,
+                      itemBuilder: (_, i) =>
+                          LaureateCard(laureate: laureates[i]),
+                    ),
                 };
               },
             ),

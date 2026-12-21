@@ -1,4 +1,5 @@
 import 'package:flutter_bloc/flutter_bloc.dart';
+
 import '../../../domain/i_laureate_repository.dart';
 import 'laureate_detail_state.dart';
 

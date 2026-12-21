@@ -1,56 +1,63 @@
 import 'package:flutter_bloc/flutter_bloc.dart';
+
 import '../../../domain/i_laureate_repository.dart';
 import '../../../domain/laureate_model.dart';
 import 'laureate_list_state.dart';
 
 class LaureateListCubit extends Cubit<LaureateListState> {
   final ILaureateRepository _repository;
-  List<LaureateModel> _allLaureates = const [];
   String _currentQuery = '';
+  int _requestId = 0;
 
   LaureateListCubit(this._repository) : super(const LaureateListLoading()) {
     load();
   }
 
   Future<void> load() async {
+    final requestId = ++_requestId;
     emit(const LaureateListLoading());
+
     try {
-      _allLaureates = await _repository.getAll();
+      final laureates = _currentQuery.isEmpty
+          ? await _repository.getAll()
+          : await _repository.searchLaureates(_currentQuery);
 
-      // Проверка, что Cubit не был закрыт, пока мы ждали ответ от репозитория
-      if (isClosed) return;
+      if (isClosed || requestId != _requestId) return;
 
-      _applyFilter();
+      _emitResult(laureates, _currentQuery);
     } catch (_) {
-      if (isClosed) return;
+      if (isClosed || requestId != _requestId) return;
       emit(const LaureateListError());
     }
   }
 
-  void search(String query) {
-    _currentQuery = query.trim();
+  Future<void> search(String query) async {
+    final trimmed = query.trim();
+    _currentQuery = trimmed;
 
-    // Если данные еще грузятся или произошла ошибка, не пытаемся фильтровать
-    if (state is LaureateListLoading || state is LaureateListError) return;
-
-    _applyFilter();
-  }
-
-  void _applyFilter() {
-    if (_currentQuery.isEmpty) {
-      emit(LaureateListLoaded(laureates: _allLaureates, query: ''));
+    if (state is LaureateListLoading || state is LaureateListError) {
       return;
     }
 
-    final lowerQuery = _currentQuery.toLowerCase();
-    final filtered = _allLaureates
-        .where((l) => l.name.toLowerCase().contains(lowerQuery))
-        .toList(growable: false);
+    final requestId = ++_requestId;
 
-    if (filtered.isEmpty) {
-      emit(LaureateListNotFound(query: _currentQuery));
+    try {
+      final filtered = await _repository.searchLaureates(trimmed);
+
+      if (isClosed || requestId != _requestId) return;
+
+      _emitResult(filtered, trimmed);
+    } catch (_) {
+      if (isClosed || requestId != _requestId) return;
+      emit(const LaureateListError());
+    }
+  }
+
+  void _emitResult(List<LaureateModel> laureates, String query) {
+    if (laureates.isEmpty && query.isNotEmpty) {
+      emit(LaureateListNotFound(query: query));
     } else {
-      emit(LaureateListLoaded(laureates: filtered, query: _currentQuery));
+      emit(LaureateListLoaded(laureates: laureates, query: query));
     }
   }
 }

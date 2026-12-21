@@ -4,7 +4,8 @@ import 'package:flutter/foundation.dart';
 class LaureateModel {
   final String id;
   final String name;
-  final String category; // physics|chemistry|medicine|literature|peace|economics
+  final String
+      category; // physics|chemistry|medicine|literature|peace|economics
   final int year;
   final String motivation;
   final String country;
@@ -21,7 +22,9 @@ class LaureateModel {
   @override
   bool operator ==(Object other) =>
       identical(this, other) ||
-          other is LaureateModel && runtimeType == other.runtimeType && id == other.id;
+      other is LaureateModel &&
+          runtimeType == other.runtimeType &&
+          id == other.id;
 
   @override
   int get hashCode => id.hashCode;

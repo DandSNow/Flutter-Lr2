@@ -17,7 +17,7 @@ class LaureateDetailScreen extends StatelessWidget {
   Widget build(BuildContext context) {
     return BlocProvider(
       create: (_) =>
-      LaureateDetailCubit(context.read<ILaureateRepository>())..load(id),
+          LaureateDetailCubit(context.read<ILaureateRepository>())..load(id),
       child: const _LaureateDetailView(),
     );
   }
@@ -34,48 +34,51 @@ class _LaureateDetailView extends StatelessWidget {
       body: BlocBuilder<LaureateDetailCubit, LaureateDetailState>(
         builder: (context, state) {
           return switch (state) {
-            LaureateDetailLoading()  => const Center(child: CircularProgressIndicator()),
+            LaureateDetailLoading() => const Center(
+                child: CircularProgressIndicator(),
+              ),
             LaureateDetailNotFound() => Center(child: Text(l.errorLoading)),
-            LaureateDetailLoaded(:final laureate, :final related) => LayoutBuilder(
-              builder: (context, constraints) {
-                final isNarrow = constraints.maxWidth < 640;
+            LaureateDetailLoaded(:final laureate, :final related) =>
+              LayoutBuilder(
+                builder: (context, constraints) {
+                  final isNarrow = constraints.maxWidth < 640;
 
-                if (isNarrow) {
-                  return SingleChildScrollView(
-                    padding: const EdgeInsets.all(16),
-                    child: Column(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        _DetailBody(laureate: laureate),
-                        const SizedBox(height: 24),
-                        _RelatedList(related: related),
-                      ],
-                    ),
+                  if (isNarrow) {
+                    return SingleChildScrollView(
+                      padding: const EdgeInsets.all(16),
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          _DetailBody(laureate: laureate),
+                          const SizedBox(height: 24),
+                          _RelatedList(related: related),
+                        ],
+                      ),
+                    );
+                  }
+
+                  return Row(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Expanded(
+                        flex: 2,
+                        child: SingleChildScrollView(
+                          padding: const EdgeInsets.all(16),
+                          child: _DetailBody(laureate: laureate),
+                        ),
+                      ),
+                      const VerticalDivider(width: 1),
+                      Expanded(
+                        flex: 1,
+                        child: SingleChildScrollView(
+                          padding: const EdgeInsets.all(16),
+                          child: _RelatedList(related: related),
+                        ),
+                      ),
+                    ],
                   );
-                }
-
-                return Row(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Expanded(
-                      flex: 2,
-                      child: SingleChildScrollView(
-                        padding: const EdgeInsets.all(16),
-                        child: _DetailBody(laureate: laureate),
-                      ),
-                    ),
-                    const VerticalDivider(width: 1),
-                    Expanded(
-                      flex: 1,
-                      child: SingleChildScrollView(
-                        padding: const EdgeInsets.all(16),
-                        child: _RelatedList(related: related),
-                      ),
-                    ),
-                  ],
-                );
-              },
-            ),
+                },
+              ),
           };
         },
       ),
@@ -117,8 +120,8 @@ class _DetailBody extends StatelessWidget {
         ),
         const SizedBox(height: 16),
         _InfoRow(label: l.category, value: laureate.localizedCategory(l)),
-        _InfoRow(label: l.year,     value: '${laureate.year}'),
-        _InfoRow(label: l.country,  value: laureate.country),
+        _InfoRow(label: l.year, value: '${laureate.year}'),
+        _InfoRow(label: l.country, value: laureate.country),
         const SizedBox(height: 16),
         Text(l.motivation, style: Theme.of(context).textTheme.titleSmall),
         const SizedBox(height: 8),
@@ -143,7 +146,9 @@ class _InfoRow extends StatelessWidget {
             width: 120,
             child: Text(
               label,
-              style: TextStyle(color: Theme.of(context).colorScheme.onSurfaceVariant),
+              style: TextStyle(
+                color: Theme.of(context).colorScheme.onSurfaceVariant,
+              ),
             ),
           ),
           Expanded(child: Text(value)),
@@ -163,7 +168,10 @@ class _RelatedList extends StatelessWidget {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        Text(l.relatedLaureates, style: Theme.of(context).textTheme.titleMedium),
+        Text(
+          l.relatedLaureates,
+          style: Theme.of(context).textTheme.titleMedium,
+        ),
         const SizedBox(height: 8),
         for (final r in related)
           ListTile(
