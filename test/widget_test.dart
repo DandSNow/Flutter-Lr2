@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 
-import '../lib/features/settings/presentation/app_settings_cubit.dart';
+import 'package:nobel_laureates/features/settings/presentation/app_settings_cubit.dart';
 
 void main() {
   group('AppSettingsCubit', () {

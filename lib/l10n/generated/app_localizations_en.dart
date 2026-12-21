@@ -42,7 +42,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get toggleLanguage => 'Switch language';
 
   @override
-  String get errorLoading => 'Failed to load data';
+  String get errorLoading => 'Error loading data';
 
   @override
   String get retry => 'Retry';

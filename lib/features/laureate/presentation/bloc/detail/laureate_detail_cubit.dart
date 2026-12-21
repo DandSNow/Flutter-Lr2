@@ -1,15 +1,19 @@
 import 'package:flutter_bloc/flutter_bloc.dart';
 
 import '../../../domain/i_laureate_repository.dart';
+import '../../../domain/laureate_model.dart';
 import 'laureate_detail_state.dart';
 
 class LaureateDetailCubit extends Cubit<LaureateDetailState> {
-  final ILaureateRepository _repository;
-
   LaureateDetailCubit(this._repository) : super(const LaureateDetailLoading());
 
+  final ILaureateRepository _repository;
+  String? _currentId;
+
   Future<void> load(String id) async {
+    _currentId = id;
     emit(const LaureateDetailLoading());
+
     try {
       final laureate = await _repository.getById(id);
       if (isClosed) return;
@@ -19,17 +23,28 @@ class LaureateDetailCubit extends Cubit<LaureateDetailState> {
         return;
       }
 
-      // Запрашиваем связанные записи (ту же категорию, исключая текущего)
-      final related = await _repository.getByCategory(
-        laureate.category,
-        excludeId: laureate.id,
-      );
-      if (isClosed) return;
+      List<LaureateModel> related = const [];
+      try {
+        related = await _repository.getByCategory(
+          laureate.category,
+          excludeId: id,
+        );
+      } on Object {
+        related = const [];
+      }
 
-      emit(LaureateDetailLoaded(laureate: laureate, related: related));
-    } catch (_) {
       if (isClosed) return;
-      emit(const LaureateDetailNotFound());
+      emit(LaureateDetailLoaded(laureate: laureate, related: related));
+    } on Object catch (e) {
+      if (isClosed) return;
+      emit(LaureateDetailError(e.toString()));
+    }
+  }
+
+  Future<void> retry() async {
+    final id = _currentId;
+    if (id != null) {
+      await load(id);
     }
   }
 }

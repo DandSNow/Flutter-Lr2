@@ -38,6 +38,20 @@ class _LaureateDetailView extends StatelessWidget {
                 child: CircularProgressIndicator(),
               ),
             LaureateDetailNotFound() => Center(child: Text(l.errorLoading)),
+            LaureateDetailError(:final message) => Center(
+                child: Column(
+                    mainAxisSize: MainAxisSize.min,
+                    children: [
+                        Text(message),
+                        const SizedBox(height: 16),
+                        ElevatedButton(
+                            onPressed: () => context.read<LaureateDetailCubit>().retry(),
+                            child: Text(l.retry),
+                        ),
+                    ],
+                ),
+            ),
+
             LaureateDetailLoaded(:final laureate, :final related) =>
               LayoutBuilder(
                 builder: (context, constraints) {

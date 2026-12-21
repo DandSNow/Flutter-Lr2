@@ -164,7 +164,7 @@ abstract class AppLocalizations {
   /// No description provided for @errorLoading.
   ///
   /// In en, this message translates to:
-  /// **'Failed to load data'**
+  /// **'Error loading data'**
   String get errorLoading;
 
   /// No description provided for @retry.

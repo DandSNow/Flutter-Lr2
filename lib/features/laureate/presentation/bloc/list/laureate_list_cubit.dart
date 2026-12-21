@@ -5,13 +5,13 @@ import '../../../domain/laureate_model.dart';
 import 'laureate_list_state.dart';
 
 class LaureateListCubit extends Cubit<LaureateListState> {
-  final ILaureateRepository _repository;
-  String _currentQuery = '';
-  int _requestId = 0;
-
   LaureateListCubit(this._repository) : super(const LaureateListLoading()) {
     load();
   }
+
+  final ILaureateRepository _repository;
+  String _currentQuery = '';
+  int _requestId = 0;
 
   Future<void> load() async {
     final requestId = ++_requestId;
@@ -23,11 +23,10 @@ class LaureateListCubit extends Cubit<LaureateListState> {
           : await _repository.searchLaureates(_currentQuery);
 
       if (isClosed || requestId != _requestId) return;
-
       _emitResult(laureates, _currentQuery);
-    } catch (_) {
+    } on Object catch (e) {
       if (isClosed || requestId != _requestId) return;
-      emit(const LaureateListError());
+      emit(LaureateListError(e.toString()));
     }
   }
 
@@ -35,9 +34,7 @@ class LaureateListCubit extends Cubit<LaureateListState> {
     final trimmed = query.trim();
     _currentQuery = trimmed;
 
-    if (state is LaureateListLoading || state is LaureateListError) {
-      return;
-    }
+    if (state is LaureateListLoading) return;
 
     final requestId = ++_requestId;
 
@@ -45,11 +42,10 @@ class LaureateListCubit extends Cubit<LaureateListState> {
       final filtered = await _repository.searchLaureates(trimmed);
 
       if (isClosed || requestId != _requestId) return;
-
       _emitResult(filtered, trimmed);
-    } catch (_) {
+    } on Object catch (e) {
       if (isClosed || requestId != _requestId) return;
-      emit(const LaureateListError());
+      emit(LaureateListError(e.toString()));
     }
   }
 

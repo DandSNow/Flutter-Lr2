@@ -18,5 +18,10 @@
   "categoryMedicine": "Medicine",
   "categoryLiterature": "Literature",
   "categoryPeace": "Peace",
-  "categoryEconomics": "Economics"
+  "categoryEconomics": "Economics",
+  "appTitle": "Nobel Laureates",
+  "retry": "Retry",
+  "nothingFound": "Nothing found",
+  "tryAnotherQuery": "Try another query",
+  "errorLoading": "Error loading data"
 }

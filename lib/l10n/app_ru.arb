@@ -18,5 +18,10 @@
   "categoryMedicine": "Медицина",
   "categoryLiterature": "Литература",
   "categoryPeace": "Мир",
-  "categoryEconomics": "Экономика"
+  "categoryEconomics": "Экономика",
+  "appTitle": "Лауреаты Нобеля",
+  "retry": "Повторить",
+  "nothingFound": "Ничего не найдено",
+  "tryAnotherQuery": "Попробуйте другой запрос",
+  "errorLoading": "Ошибка загрузки"
 }

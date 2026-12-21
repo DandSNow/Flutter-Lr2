@@ -9,7 +9,7 @@ class AppLocalizationsRu extends AppLocalizations {
   AppLocalizationsRu([String locale = 'ru']) : super(locale);
 
   @override
-  String get appTitle => 'Лауреаты Нобелевской премии';
+  String get appTitle => 'Лауреаты Нобеля';
 
   @override
   String get searchHint => 'Поиск по имени';
@@ -42,7 +42,7 @@ class AppLocalizationsRu extends AppLocalizations {
   String get toggleLanguage => 'Сменить язык';
 
   @override
-  String get errorLoading => 'Ошибка загрузки данных';
+  String get errorLoading => 'Ошибка загрузки';
 
   @override
   String get retry => 'Повторить';

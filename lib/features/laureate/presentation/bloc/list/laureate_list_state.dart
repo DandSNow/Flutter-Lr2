@@ -1,4 +1,4 @@
-import '../../../domain/laureate_model.dart';
+import 'package:nobel_laureates/features/laureate/domain/laureate_model.dart';
 
 sealed class LaureateListState {
   const LaureateListState();
@@ -9,18 +9,18 @@ class LaureateListLoading extends LaureateListState {
 }
 
 class LaureateListError extends LaureateListState {
-  const LaureateListError();
+  const LaureateListError(this.message);
+  final String message;
 }
 
 class LaureateListLoaded extends LaureateListState {
+  const LaureateListLoaded({required this.laureates, required this.query});
+
   final List<LaureateModel> laureates;
   final String query;
-
-  const LaureateListLoaded({required this.laureates, required this.query});
 }
 
 class LaureateListNotFound extends LaureateListState {
-  final String query;
-
   const LaureateListNotFound({required this.query});
+  final String query;
 }
