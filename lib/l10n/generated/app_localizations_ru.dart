@@ -12,13 +12,19 @@ class AppLocalizationsRu extends AppLocalizations {
   String get appTitle => 'Лауреаты Нобеля';
 
   @override
+  String get errorLoading => 'Ошибка загрузки данных';
+
+  @override
+  String get retry => 'Повторить';
+
+  @override
   String get searchHint => 'Поиск по имени';
 
   @override
-  String get nothingFound => 'Ничего не найдено';
+  String get toggleTheme => 'Сменить тему';
 
   @override
-  String get tryAnotherQuery => 'Попробуйте другой запрос';
+  String get toggleLanguage => 'Сменить язык';
 
   @override
   String get category => 'Категория';
@@ -33,19 +39,13 @@ class AppLocalizationsRu extends AppLocalizations {
   String get motivation => 'Мотивация';
 
   @override
-  String get relatedLaureates => 'Другие лауреаты в этой категории';
+  String get relatedLaureates => 'Связанные лауреаты';
 
   @override
-  String get toggleTheme => 'Переключить тему';
+  String get nothingFound => 'Ничего не найдено';
 
   @override
-  String get toggleLanguage => 'Сменить язык';
-
-  @override
-  String get errorLoading => 'Ошибка загрузки';
-
-  @override
-  String get retry => 'Повторить';
+  String get tryAnotherQuery => 'Попробуйте другой запрос';
 
   @override
   String get categoryPhysics => 'Физика';
@@ -64,4 +64,38 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get categoryEconomics => 'Экономика';
+
+  @override
+  String get favoritesTab => 'Избранное';
+
+  @override
+  String get allTab => 'Лауреаты';
+
+  @override
+  String get cachedDataBanner => 'Показаны сохранённые данные';
+
+  @override
+  String get exportFavorites => 'Экспортировать избранное';
+
+  @override
+  String favoritesExportedWeb(String name) {
+    return 'Файл $name скачан';
+  }
+
+  @override
+  String favoritesExportedPath(String path) {
+    return 'Файл сохранён: $path';
+  }
+
+  @override
+  String get favoritesExportError => 'Ошибка экспорта';
+
+  @override
+  String get favoritesEmpty => 'В избранном пока пусто';
+
+  @override
+  String get selectLaureateHint => 'Выберите лауреата';
+
+  @override
+  String get toggleFavorite => 'В избранное';
 }

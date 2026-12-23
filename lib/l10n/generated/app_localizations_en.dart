@@ -12,13 +12,19 @@ class AppLocalizationsEn extends AppLocalizations {
   String get appTitle => 'Nobel Laureates';
 
   @override
+  String get errorLoading => 'Error loading data';
+
+  @override
+  String get retry => 'Retry';
+
+  @override
   String get searchHint => 'Search by name';
 
   @override
-  String get nothingFound => 'Nothing found';
+  String get toggleTheme => 'Toggle theme';
 
   @override
-  String get tryAnotherQuery => 'Try another query';
+  String get toggleLanguage => 'Toggle language';
 
   @override
   String get category => 'Category';
@@ -33,19 +39,13 @@ class AppLocalizationsEn extends AppLocalizations {
   String get motivation => 'Motivation';
 
   @override
-  String get relatedLaureates => 'Other laureates in this category';
+  String get relatedLaureates => 'Related laureates';
 
   @override
-  String get toggleTheme => 'Toggle theme';
+  String get nothingFound => 'Nothing found';
 
   @override
-  String get toggleLanguage => 'Switch language';
-
-  @override
-  String get errorLoading => 'Error loading data';
-
-  @override
-  String get retry => 'Retry';
+  String get tryAnotherQuery => 'Try another query';
 
   @override
   String get categoryPhysics => 'Physics';
@@ -64,4 +64,38 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get categoryEconomics => 'Economics';
+
+  @override
+  String get favoritesTab => 'Favorites';
+
+  @override
+  String get allTab => 'Laureates';
+
+  @override
+  String get cachedDataBanner => 'Showing saved data';
+
+  @override
+  String get exportFavorites => 'Export favorites';
+
+  @override
+  String favoritesExportedWeb(String name) {
+    return 'File $name downloaded';
+  }
+
+  @override
+  String favoritesExportedPath(String path) {
+    return 'Saved to: $path';
+  }
+
+  @override
+  String get favoritesExportError => 'Export failed';
+
+  @override
+  String get favoritesEmpty => 'No favorites yet';
+
+  @override
+  String get selectLaureateHint => 'Select a laureate';
+
+  @override
+  String get toggleFavorite => 'Toggle favorite';
 }

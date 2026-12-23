@@ -1,14 +1,28 @@
 import 'laureate_model.dart';
 
+class LaureatesLoadResult {
+  const LaureatesLoadResult({required this.items, required this.fromCache});
+
+  final List<LaureateModel> items;
+  final bool fromCache;
+}
+
+class LaureateLoadResult {
+  const LaureateLoadResult({required this.item, required this.fromCache});
+
+  final LaureateModel? item;
+  final bool fromCache;
+}
+
 abstract interface class ILaureateRepository {
-  Future<List<LaureateModel>> getAll();
+  Future<LaureatesLoadResult> getAll();
 
-  Future<LaureateModel?> getById(String id);
+  Future<LaureateLoadResult> getById(String id);
 
-  Future<List<LaureateModel>> getByCategory(
+  Future<LaureatesLoadResult> getByCategory(
     String category, {
     String? excludeId,
   });
 
-  Future<List<LaureateModel>> searchLaureates(String query);
+  Future<LaureatesLoadResult> searchLaureates(String query);
 }

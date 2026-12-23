@@ -3,7 +3,8 @@ import '../dto/laureate_dto.dart';
 
 extension LaureateDtoMapper on LaureateDto {
   LaureateModel toModel() {
-    final name = _localized(knownName) ??
+    final name =
+        _localized(knownName) ??
         _localized(fullName) ??
         _localized(orgName) ??
         '';

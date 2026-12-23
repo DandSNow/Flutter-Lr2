@@ -5,7 +5,7 @@ class LaureateModel {
   final String id;
   final String name;
   final String
-      category; // physics|chemistry|medicine|literature|peace|economics
+  category; // physics|chemistry|medicine|literature|peace|economics
   final int year;
   final String motivation;
   final String country;

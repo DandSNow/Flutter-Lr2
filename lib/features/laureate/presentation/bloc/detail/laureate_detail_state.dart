@@ -18,8 +18,13 @@ class LaureateDetailError extends LaureateDetailState {
 }
 
 class LaureateDetailLoaded extends LaureateDetailState {
-  const LaureateDetailLoaded({required this.laureate, required this.related});
+  const LaureateDetailLoaded({
+    required this.laureate,
+    required this.related,
+    this.fromCache = false,
+  });
 
   final LaureateModel laureate;
   final List<LaureateModel> related;
+  final bool fromCache;
 }

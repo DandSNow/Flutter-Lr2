@@ -63,7 +63,7 @@ import 'app_localizations_ru.dart';
 /// property.
 abstract class AppLocalizations {
   AppLocalizations(String locale)
-      : localeName = intl.Intl.canonicalizedLocale(locale.toString());
+    : localeName = intl.Intl.canonicalizedLocale(locale.toString());
 
   final String localeName;
 
@@ -85,14 +85,14 @@ abstract class AppLocalizations {
   /// of delegates is preferred or required.
   static const List<LocalizationsDelegate<dynamic>> localizationsDelegates =
       <LocalizationsDelegate<dynamic>>[
-    delegate,
-    ...GlobalMaterialLocalizations.delegates,
-  ];
+        delegate,
+        ...GlobalMaterialLocalizations.delegates,
+      ];
 
   /// A list of this localizations delegate's supported locales.
   static const List<Locale> supportedLocales = <Locale>[
     Locale('en'),
-    Locale('ru')
+    Locale('ru'),
   ];
 
   /// No description provided for @appTitle.
@@ -101,23 +101,35 @@ abstract class AppLocalizations {
   /// **'Nobel Laureates'**
   String get appTitle;
 
+  /// No description provided for @errorLoading.
+  ///
+  /// In en, this message translates to:
+  /// **'Error loading data'**
+  String get errorLoading;
+
+  /// No description provided for @retry.
+  ///
+  /// In en, this message translates to:
+  /// **'Retry'**
+  String get retry;
+
   /// No description provided for @searchHint.
   ///
   /// In en, this message translates to:
   /// **'Search by name'**
   String get searchHint;
 
-  /// No description provided for @nothingFound.
+  /// No description provided for @toggleTheme.
   ///
   /// In en, this message translates to:
-  /// **'Nothing found'**
-  String get nothingFound;
+  /// **'Toggle theme'**
+  String get toggleTheme;
 
-  /// No description provided for @tryAnotherQuery.
+  /// No description provided for @toggleLanguage.
   ///
   /// In en, this message translates to:
-  /// **'Try another query'**
-  String get tryAnotherQuery;
+  /// **'Toggle language'**
+  String get toggleLanguage;
 
   /// No description provided for @category.
   ///
@@ -146,32 +158,20 @@ abstract class AppLocalizations {
   /// No description provided for @relatedLaureates.
   ///
   /// In en, this message translates to:
-  /// **'Other laureates in this category'**
+  /// **'Related laureates'**
   String get relatedLaureates;
 
-  /// No description provided for @toggleTheme.
+  /// No description provided for @nothingFound.
   ///
   /// In en, this message translates to:
-  /// **'Toggle theme'**
-  String get toggleTheme;
+  /// **'Nothing found'**
+  String get nothingFound;
 
-  /// No description provided for @toggleLanguage.
+  /// No description provided for @tryAnotherQuery.
   ///
   /// In en, this message translates to:
-  /// **'Switch language'**
-  String get toggleLanguage;
-
-  /// No description provided for @errorLoading.
-  ///
-  /// In en, this message translates to:
-  /// **'Error loading data'**
-  String get errorLoading;
-
-  /// No description provided for @retry.
-  ///
-  /// In en, this message translates to:
-  /// **'Retry'**
-  String get retry;
+  /// **'Try another query'**
+  String get tryAnotherQuery;
 
   /// No description provided for @categoryPhysics.
   ///
@@ -208,6 +208,66 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Economics'**
   String get categoryEconomics;
+
+  /// No description provided for @favoritesTab.
+  ///
+  /// In en, this message translates to:
+  /// **'Favorites'**
+  String get favoritesTab;
+
+  /// No description provided for @allTab.
+  ///
+  /// In en, this message translates to:
+  /// **'Laureates'**
+  String get allTab;
+
+  /// No description provided for @cachedDataBanner.
+  ///
+  /// In en, this message translates to:
+  /// **'Showing saved data'**
+  String get cachedDataBanner;
+
+  /// No description provided for @exportFavorites.
+  ///
+  /// In en, this message translates to:
+  /// **'Export favorites'**
+  String get exportFavorites;
+
+  /// No description provided for @favoritesExportedWeb.
+  ///
+  /// In en, this message translates to:
+  /// **'File {name} downloaded'**
+  String favoritesExportedWeb(String name);
+
+  /// No description provided for @favoritesExportedPath.
+  ///
+  /// In en, this message translates to:
+  /// **'Saved to: {path}'**
+  String favoritesExportedPath(String path);
+
+  /// No description provided for @favoritesExportError.
+  ///
+  /// In en, this message translates to:
+  /// **'Export failed'**
+  String get favoritesExportError;
+
+  /// No description provided for @favoritesEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'No favorites yet'**
+  String get favoritesEmpty;
+
+  /// No description provided for @selectLaureateHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Select a laureate'**
+  String get selectLaureateHint;
+
+  /// No description provided for @toggleFavorite.
+  ///
+  /// In en, this message translates to:
+  /// **'Toggle favorite'**
+  String get toggleFavorite;
 }
 
 class _AppLocalizationsDelegate
@@ -237,8 +297,9 @@ AppLocalizations lookupAppLocalizations(Locale locale) {
   }
 
   throw FlutterError(
-      'AppLocalizations.delegate failed to load unsupported locale "$locale". This is likely '
-      'an issue with the localizations generation tool. Please file an issue '
-      'on GitHub with a reproducible sample app and the gen-l10n configuration '
-      'that was used.');
+    'AppLocalizations.delegate failed to load unsupported locale "$locale". This is likely '
+    'an issue with the localizations generation tool. Please file an issue '
+    'on GitHub with a reproducible sample app and the gen-l10n configuration '
+    'that was used.',
+  );
 }

@@ -1,5 +1,4 @@
 import 'package:flutter_bloc/flutter_bloc.dart';
-
 import '../../../domain/i_laureate_repository.dart';
 import '../../../domain/laureate_model.dart';
 import 'laureate_list_state.dart';
@@ -18,12 +17,12 @@ class LaureateListCubit extends Cubit<LaureateListState> {
     emit(const LaureateListLoading());
 
     try {
-      final laureates = _currentQuery.isEmpty
+      final result = _currentQuery.isEmpty
           ? await _repository.getAll()
           : await _repository.searchLaureates(_currentQuery);
 
       if (isClosed || requestId != _requestId) return;
-      _emitResult(laureates, _currentQuery);
+      _emitResult(result.items, _currentQuery, result.fromCache);
     } on Object catch (e) {
       if (isClosed || requestId != _requestId) return;
       emit(LaureateListError(e.toString()));
@@ -39,21 +38,30 @@ class LaureateListCubit extends Cubit<LaureateListState> {
     final requestId = ++_requestId;
 
     try {
-      final filtered = await _repository.searchLaureates(trimmed);
-
+      final result = await _repository.searchLaureates(trimmed);
       if (isClosed || requestId != _requestId) return;
-      _emitResult(filtered, trimmed);
+      _emitResult(result.items, trimmed, result.fromCache);
     } on Object catch (e) {
       if (isClosed || requestId != _requestId) return;
       emit(LaureateListError(e.toString()));
     }
   }
 
-  void _emitResult(List<LaureateModel> laureates, String query) {
+  void _emitResult(
+    List<LaureateModel> laureates,
+    String query,
+    bool fromCache,
+  ) {
     if (laureates.isEmpty && query.isNotEmpty) {
-      emit(LaureateListNotFound(query: query));
+      emit(LaureateListNotFound(query: query, fromCache: fromCache));
     } else {
-      emit(LaureateListLoaded(laureates: laureates, query: query));
+      emit(
+        LaureateListLoaded(
+          laureates: laureates,
+          query: query,
+          fromCache: fromCache,
+        ),
+      );
     }
   }
 }

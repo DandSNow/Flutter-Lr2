@@ -1,17 +1,27 @@
-# nobel_laureates
+# Nobel Laureates (Flutter)
 
-A new Flutter project.
+Приложение-каталог лауреатов Нобелевской премии: список лауреатов с поиском, экран детали со связанными лауреатами, работа из сети с офлайн-кэшем, избранное, экспорт избранного в файл, сохранение темы и языка, адаптивная раскладка под ширину окна.
 
-## Getting Started
+## Возможности
 
-This project is a starting point for a Flutter application.
+- **Список лауреатов** из `https://api.nobelprize.org/2.1/laureates` (сеть через `Dio`, DTO через `json_serializable`).
+- **Поиск по имени** (уходит в API, при отсутствии совпадений — «Ничего не найдено»).
+- **Экран детали** — отдельным запросом `/laureate/{id}` + связанные лауреаты той же категории.
+- **Обработка ошибок сети** — экран ошибки с кнопкой «Повторить».
+- **Офлайн-режим** — кэш списка и детали в `SharedPreferences` (JSON через DTO); при отсутствии сети показываются сохранённые данные и плашка «Показаны сохранённые данные».
+- **Избранное** — звёздочка в списке и на детали, отдельная вкладка «Избранное», сохраняется между запусками.
+- **Экспорт избранного** — в браузере скачивается `favorites.json`, на Windows файл сохраняется на диск с показом пути.
+- **Тема и язык** — светлая/тёмная тема и локализация (`ru`/`en`) сохраняются через `SharedPreferencesWithCache` и применяются сразу при старте.
+- **Адаптив** — при ширине окна `>= 840` две колонки (список слева, деталь справа), при `< 840` — одна колонка с переходом на экран детали.
 
-A few resources to get you started if this is your first Flutter project:
+## Запуск
 
-- [Learn Flutter](https://docs.flutter.dev/get-started/learn-flutter)
-- [Write your first Flutter app](https://docs.flutter.dev/get-started/codelab)
-- [Flutter learning resources](https://docs.flutter.dev/reference/learning-resources)
+Требуется установленный Flutter SDK.
 
-For help getting started with Flutter development, view the
-[online documentation](https://docs.flutter.dev/), which offers tutorials,
-samples, guidance on mobile development, and a full API reference.
+### 1. Веб (браузер)
+
+Используйте **обязательно фиксированный порт** `--web-port 8080`, иначе при каждом запуске будет новый адрес и своё пустое хранилище `LocalStorage`.
+
+```bash
+flutter pub get
+flutter run -d edge --web-port 8080
