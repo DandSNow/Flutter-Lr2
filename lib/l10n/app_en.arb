@@ -1,0 +1,38 @@
+{
+  "@@locale": "en",
+  "appTitle": "Nobel Laureates",
+  "errorLoading": "Error loading data",
+  "retry": "Retry",
+  "searchHint": "Search by name",
+  "toggleTheme": "Toggle theme",
+  "toggleLanguage": "Toggle language",
+  "category": "Category",
+  "year": "Year",
+  "country": "Country",
+  "motivation": "Motivation",
+  "relatedLaureates": "Related laureates",
+  "nothingFound": "Nothing found",
+  "tryAnotherQuery": "Try another query",
+  "categoryPhysics": "Physics",
+  "categoryChemistry": "Chemistry",
+  "categoryMedicine": "Medicine",
+  "categoryLiterature": "Literature",
+  "categoryPeace": "Peace",
+  "categoryEconomics": "Economics",
+  "favoritesTab": "Favorites",
+  "allTab": "Laureates",
+  "cachedDataBanner": "Showing saved data",
+  "exportFavorites": "Export favorites",
+  "favoritesExportedWeb": "File {name} downloaded",
+  "@favoritesExportedWeb": {
+    "placeholders": { "name": { "type": "String" } }
+  },
+  "favoritesExportedPath": "Saved to: {path}",
+  "@favoritesExportedPath": {
+    "placeholders": { "path": { "type": "String" } }
+  },
+  "favoritesExportError": "Export failed",
+  "favoritesEmpty": "No favorites yet",
+  "selectLaureateHint": "Select a laureate",
+  "toggleFavorite": "Toggle favorite"
+}

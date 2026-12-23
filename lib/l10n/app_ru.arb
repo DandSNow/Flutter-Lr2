@@ -1,0 +1,38 @@
+{
+  "@@locale": "ru",
+  "appTitle": "Лауреаты Нобеля",
+  "errorLoading": "Ошибка загрузки данных",
+  "retry": "Повторить",
+  "searchHint": "Поиск по имени",
+  "toggleTheme": "Сменить тему",
+  "toggleLanguage": "Сменить язык",
+  "category": "Категория",
+  "year": "Год",
+  "country": "Страна",
+  "motivation": "Мотивация",
+  "relatedLaureates": "Связанные лауреаты",
+  "nothingFound": "Ничего не найдено",
+  "tryAnotherQuery": "Попробуйте другой запрос",
+  "categoryPhysics": "Физика",
+  "categoryChemistry": "Химия",
+  "categoryMedicine": "Медицина",
+  "categoryLiterature": "Литература",
+  "categoryPeace": "Мир",
+  "categoryEconomics": "Экономика",
+  "favoritesTab": "Избранное",
+  "allTab": "Лауреаты",
+  "cachedDataBanner": "Показаны сохранённые данные",
+  "exportFavorites": "Экспортировать избранное",
+  "favoritesExportedWeb": "Файл {name} скачан",
+  "@favoritesExportedWeb": {
+    "placeholders": { "name": { "type": "String" } }
+  },
+  "favoritesExportedPath": "Файл сохранён: {path}",
+  "@favoritesExportedPath": {
+    "placeholders": { "path": { "type": "String" } }
+  },
+  "favoritesExportError": "Ошибка экспорта",
+  "favoritesEmpty": "В избранном пока пусто",
+  "selectLaureateHint": "Выберите лауреата",
+  "toggleFavorite": "В избранное"
+}

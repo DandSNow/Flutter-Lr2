@@ -1,30 +1,23 @@
-// This is a basic Flutter widget test.
-//
-// To perform an interaction with a widget in your test, use the WidgetTester
-// utility in the flutter_test package. For example, you can send tap and scroll
-// gestures. You can also use WidgetTester to find child widgets in the widget
-// tree, read text, and verify that the values of widget properties are correct.
-
 import 'package:flutter_test/flutter_test.dart';
-import 'package:material_ui/material_ui.dart';
-
-import 'package:nobel_laureates/main.dart';
+import 'package:nobel_laureates/features/laureate/data/dto/laureate_storage_dto.dart';
 
 void main() {
-  testWidgets('Counter increments smoke test', (WidgetTester tester) async {
-    // Build our app and trigger a frame.
-    await tester.pumpWidget(const MyApp());
+  test('LaureateStorageDto roundtrip', () {
+    const dto = LaureateStorageDto(
+      id: '1',
+      name: 'Test Laureate',
+      category: 'physics',
+      year: 2000,
+      motivation: 'motivation',
+      country: 'country',
+    );
 
-    // Verify that our counter starts at 0.
-    expect(find.text('0'), findsOneWidget);
-    expect(find.text('1'), findsNothing);
+    final json = dto.toJson();
+    final restored = LaureateStorageDto.fromJson(json);
 
-    // Tap the '+' icon and trigger a frame.
-    await tester.tap(find.byIcon(Icons.add));
-    await tester.pump();
-
-    // Verify that our counter has incremented.
-    expect(find.text('0'), findsNothing);
-    expect(find.text('1'), findsOneWidget);
+    expect(restored.id, '1');
+    expect(restored.name, 'Test Laureate');
+    expect(restored.category, 'physics');
+    expect(restored.year, 2000);
   });
 }
